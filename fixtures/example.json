@@ -1,0 +1,7 @@
+{
+  "claimId": "claim-1",
+  "protocolDigest": "sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+  "criterionId": "heldout-failure",
+  "frozen": true,
+  "heldOut": true
+}

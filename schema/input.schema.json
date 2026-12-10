@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AZCounter review-challenge v0.1 draft",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "claimId",
+    "protocolDigest",
+    "criterionId",
+    "frozen",
+    "heldOut"
+  ],
+  "properties": {
+    "claimId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*(?![\\s\\S])",
+      "maxLength": 96
+    },
+    "protocolDigest": {
+      "type": "string",
+      "pattern": "^sha256:[0-9a-f]{64}(?![\\s\\S])",
+      "maxLength": 71
+    },
+    "criterionId": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9._:-]*(?![\\s\\S])",
+      "maxLength": 96
+    },
+    "frozen": {
+      "type": "boolean"
+    },
+    "heldOut": {
+      "type": "boolean"
+    }
+  }
+}
