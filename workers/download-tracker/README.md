@@ -14,7 +14,7 @@ The page stamps the everblooming sigil (rose-star brand mark) as a visual mark o
 
 ## Count
 
-KV binding `DOWNLOADS`. Create a new namespace titled `AZCOUNTER_DOWNLOADS` and replace the placeholder id in `wrangler.toml` before deploy. The checked-in id is the all-zero placeholder `00000000000000000000000000000000`. Do not reuse another product's namespace.
+KV binding `DOWNLOADS`. The namespace titled `AZCOUNTER_DOWNLOADS` is `c2297f9f57ec4c8a8b3519eb7d47fe8b`. Do not reuse another product's namespace.
 
 Key layout: `azcounter|owner|repo|branch|fork`.
 
