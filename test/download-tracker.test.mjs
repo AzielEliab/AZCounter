@@ -187,16 +187,17 @@ describe("AZCounter download tracker", () => {
     assert.equal(count.headers.get("access-control-allow-origin"), "*");
   });
 
-  it("keeps the KV id as the all-zero placeholder and does not reuse another namespace", () => {
+  it("binds DOWNLOADS to the live AZCOUNTER_DOWNLOADS namespace and does not reuse another namespace", () => {
     const toml = readFileSync(WRANGLER, "utf8");
     assert.match(toml, /name = "azcounter-download-tracker"/);
     assert.match(toml, /workers_dev = true/);
     assert.match(toml, /account_id = "ac575a9b822bea2bed97d0ab73aed238"/);
     assert.match(toml, /binding = "DOWNLOADS"/);
-    assert.match(toml, /\[\[kv_namespaces\]\]\nbinding = "DOWNLOADS"\nid = "00000000000000000000000000000000"/);
+    assert.match(toml, /\[\[kv_namespaces\]\]\nbinding = "DOWNLOADS"\nid = "c2297f9f57ec4c8a8b3519eb7d47fe8b"/);
     assert.match(toml, /AZCOUNTER_DOWNLOADS/);
+    assert.doesNotMatch(toml, /00000000000000000000000000000000/);
     const ids = [...toml.matchAll(/^[a-z_]*id = "([0-9a-f]{32})"/gm)].map((match) => match[1]);
-    assert.deepEqual(ids.sort(), ["00000000000000000000000000000000", "ac575a9b822bea2bed97d0ab73aed238"].sort());
+    assert.deepEqual(ids.sort(), ["c2297f9f57ec4c8a8b3519eb7d47fe8b", "ac575a9b822bea2bed97d0ab73aed238"].sort());
   });
 
   it("does not count HEAD, a missing asset, /v1, or /mcp", async () => {
